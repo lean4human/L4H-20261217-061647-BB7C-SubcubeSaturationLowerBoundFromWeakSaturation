@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-061647-BB7C-SubcubeSaturationLowerBoundFromWeakSaturation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "e8c15c9f7beb2aea7ffc1201b9ccb3a3292e1848a43a154a12388e6f2f48469c",
+      "source": {
+        "revision": "4f9dfe8b5815deeae0471db64be741d8043b3c9b",
+        "path": "README.md",
+        "sha256": "0d26cfb0f25cb33835164a8efba6223aeb8fdda88b8eeb5fb146fed9a63bf03b",
+        "authors": [
+          "Natasha Morrison",
+          "Jonathan A. Noel",
+          "Alex Scott"
+        ],
+        "locator": "Open Problem Garden, node 60002, Discussion, published lower bound",
+        "prior_credit": "Morrison, Noel and Scott deduce this from Theorem 1.6 and inequality (1.1)."
+      },
+      "reading": {
+        "en": {
+          "statement": "For fixed $m\\ge2$ and every $\\varepsilon>0$, every saturated graph has at least $(m-1-\\varepsilon)2^d$ edges for all sufficiently large $d$.",
+          "title": "A lower bound on ordinary subcube saturation",
+          "value": "A lower bound for weak saturation applies to every ordinarily saturated graph."
+        },
+        "zh": {
+          "statement": "固定 $m\\ge2$，对每个 $\\varepsilon>0$，所有充分大的 $d$ 中每个饱和图至少有 $(m-1-\\varepsilon)2^d$ 条边。",
+          "title": "从弱饱和数得到普通子立方体饱和数的下界",
+          "value": "弱饱和数的下界也适用于每个普通饱和图。"
+        }
+      }
+    }
+  }
 }
