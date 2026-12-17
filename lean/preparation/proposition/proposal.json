@@ -1,0 +1,89 @@
+{
+  "clauses": [
+    {
+      "excerpt": "m-1-o(1)",
+      "id": "size",
+      "lean_fragment": "((m : ℝ) - 1 - ε) * 2^d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "fixed",
+      "id": "fixed",
+      "lean_fragment": "∀ m : ℕ, 2 ≤ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Q_m",
+      "id": "cube",
+      "lean_fragment": "subs600 d m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-4f9dfe8b5815deeae0471db64be741d8043b3c9b",
+  "reading": {
+    "en": {
+      "contribution": "A lower bound for weak saturation applies to every ordinarily saturated graph.",
+      "credit": "Morrison, Noel and Scott deduce this from Theorem 1.6 and inequality (1.1).",
+      "motivation": "Each initially available completion remains available when other edges have been added.",
+      "statement": "For fixed $m\\ge2$ and every $\\varepsilon>0$, every saturated graph has at least $(m-1-\\varepsilon)2^d$ edges for all sufficiently large $d$.",
+      "title": "A lower bound on ordinary subcube saturation"
+    },
+    "zh": {
+      "contribution": "弱饱和数的下界也适用于每个普通饱和图。",
+      "credit": "Morrison、Noel 和 Scott 由定理 1.6 和不等式 (1.1) 推出此界。",
+      "motivation": "初始可补成的副本在增加别的边后仍可补成。",
+      "statement": "固定 $m\\ge2$，对每个 $\\varepsilon>0$，所有充分大的 $d$ 中每个饱和图至少有 $(m-1-\\varepsilon)2^d$ 条边。",
+      "title": "从弱饱和数得到普通子立方体饱和数的下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-061647-BB7C-SubcubeSaturationLowerBoundFromWeakSaturation",
+  "review_scope": {
+    "boundary_cases": "At equal dimensions deleting one edge suffices and two missing edges cannot work. Eventual bounds may start beyond that dimension.",
+    "correspondence": {
+      "conclusion": "For fixed $m\\ge2$ and every $\\varepsilon>0$, every saturated graph has at least $(m-1-\\varepsilon)2^d$ edges for all sufficiently large $d$.",
+      "correspondence": "Each initially available completion remains available when other edges have been added. Map both endpoints of each edge of the smaller cube and require every resulting edge to belong to the host. The host vertex set stays fixed even for isolated vertices. Only single additions to the original graph count.",
+      "definitions": "Map both endpoints of each edge of the smaller cube and require every resulting edge to belong to the host. The host vertex set stays fixed even for isolated vertices. Only single additions to the original graph count.",
+      "hypotheses": "For a finite simple graph with edge set $E$, a spanning edge set $F$ is saturated for a family $\\mathcal C$ of forbidden edge sets if it contains none of them but adding any one missing host edge creates one. Write $\\operatorname{sat}$ for the fewest edges in such an $F$. The cube $Q_d$ has binary words of length $d$ as vertices and edges between words differing in exactly one coordinate. Take all edge sets of copies of $Q_m$ in $Q_d$ as $\\mathcal C$. A copy is an injective map of vertices that preserves edges.",
+      "reviewer": "site-review-gaAdOFLr4pU5y-vm4VWpwRG1Vty5ab8RVKNJlfApacs",
+      "scope": "Ordinary saturation yields weak saturation by adding the missing edges in any order. The formally quantified lower bound concerns every ordinary saturated graph.",
+      "source_statement": "For fixed $m\\ge2$ and every $\\varepsilon>0$, every saturated graph has at least $(m-1-\\varepsilon)2^d$ edges for all sufficiently large $d$."
+    },
+    "dependencies": "Finite sets, cardinality and elementary arithmetic.",
+    "domains": "Finite binary cubes and all injective copies of the smaller cube. The smaller dimension is at least two.",
+    "nonvacuity": "Begin with no edges and greedily add a host edge whenever this creates no forbidden copy. Finiteness gives a saturated spanning subgraph.",
+    "preparer": "site-publication-4f9dfe8b5815deeae0471db64be741d8043b3c9b",
+    "reviewer": "site-review-gaAdOFLr4pU5y-vm4VWpwRG1Vty5ab8RVKNJlfApacs",
+    "source_sha256": "0d26cfb0f25cb33835164a8efba6223aeb8fdda88b8eeb5fb146fed9a63bf03b",
+    "target_digest": "e8c15c9f7beb2aea7ffc1201b9ccb3a3292e1848a43a154a12388e6f2f48469c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Natasha Morrison",
+      "Jonathan A. Noel",
+      "Alex Scott"
+    ],
+    "locator": "Open Problem Garden, node 60002, Discussion, published lower bound",
+    "path": "README.md",
+    "prior_credit": "Morrison, Noel and Scott deduce this from Theorem 1.6 and inequality (1.1).",
+    "revision": "4f9dfe8b5815deeae0471db64be741d8043b3c9b",
+    "sha256": "0d26cfb0f25cb33835164a8efba6223aeb8fdda88b8eeb5fb146fed9a63bf03b"
+  },
+  "source_digest": "0d26cfb0f25cb33835164a8efba6223aeb8fdda88b8eeb5fb146fed9a63bf03b",
+  "sources": {
+    "README.md": {
+      "sha256": "0d26cfb0f25cb33835164a8efba6223aeb8fdda88b8eeb5fb146fed9a63bf03b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Real.Basic\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.Fintype.Powerset\nimport Mathlib.Data.Finset.Union\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Data.Nat.Choose.Basic\n\nabbrev V600 (d : ℕ) := Fin d → Bool\nabbrev G600 (d : ℕ) := Finset (Finset (V600 d))\n\ndef cube600 (d : ℕ) : G600 d :=\n  Finset.univ.biUnion fun u : V600 d =>\n    (Finset.univ.filter fun v : V600 d =>\n      (Finset.univ.filter fun i => u i ≠ v i).card = 1).image fun v => {u,v}\n\ndef sat600 {α : Type} [DecidableEq α] (E : Finset α)\n    (C : Finset (Finset α)) (F : Finset α) : Prop :=\n  F ⊆ E ∧ (∀ c ∈ C, ¬ c ⊆ F) ∧\n    ∀ e ∈ E, e ∉ F → ∃ c ∈ C, c ⊆ insert e F\n\ndef exact600 {α : Type} [DecidableEq α] (E : Finset α)\n    (C : Finset (Finset α)) (r : ℕ) : Prop :=\n  (∃ F, sat600 E C F ∧ F.card = r) ∧ ∀ F, sat600 E C F → r ≤ F.card\n\ndef copy600 {m d : ℕ} (f : V600 m → V600 d) : G600 d :=\n  (cube600 m).image fun e => e.image f\n\ndef subs600 (d m : ℕ) : Finset (G600 d) :=\n  (Finset.univ.filter fun f : V600 m → V600 d =>\n    (∀ i j, f i = f j → i = j) ∧ copy600 f ⊆ cube600 d).image copy600\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 2 ≤ m → ∀ ε : ℝ, 0 < ε → ∃ D : ℕ, ∀ d : ℕ, D ≤ d →\n    ∀ F, sat600 (cube600 d) (subs600 d m) F →\n      ((m : ℝ) - 1 - ε) * 2^d ≤ (F.card : ℝ)",
+    "state": "preparing",
+    "target_digest": "e8c15c9f7beb2aea7ffc1201b9ccb3a3292e1848a43a154a12388e6f2f48469c"
+  },
+  "target_id": "proposition"
+}

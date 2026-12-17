@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "禁图维数二时得到一减误差，误差大于一仍有实数意义。",
+      "clause": "size",
+      "conclusion": "规范化边数最终至少为禁图维数减一再减误差。",
+      "definitions": "先将维数化为实数再减一及误差，最后乘顶点数。",
+      "dependencies": "单独补边形成的副本在先补其他边后仍成立，因此可用弱饱和下界。",
+      "hypotheses": "原始无禁图且每条缺边均可单独补成副本。",
+      "nonvacuity": "贪心扩张空图终止于普通饱和图，全称估计有实际对象。",
+      "quantifiers": "先给正误差，再对尾部所有维数中的每个饱和图比较。",
+      "scope_and_credit": "所引定理一之六经首个不等式转移，未将弱饱和等同普通饱和。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "维数二时禁图为四圈，恰有四个不同的顶点。",
+      "clause": "fixed",
+      "conclusion": "范围包括每个固定维数，不将禁图维数随宿主增长。",
+      "definitions": "该维数给出二的相应次幂个词组成的禁图顶点集。",
+      "dependencies": "尾部起点可增大至禁图维数，故小维数不影响结论。",
+      "hypotheses": "下界为二排除禁图本身只是一条边的退化情形。",
+      "nonvacuity": "对任意固定值都有无穷多个不小于它的宿主维数。",
+      "quantifiers": "先任取一个至少为二的禁图维数，再决定后续常数。",
+      "scope_and_credit": "与原文固定禁图维数再令宿主增长的范围相同。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两维数相同时，自身恒等映射给出整个宿主图。",
+      "clause": "cube",
+      "conclusion": "任意保边嵌入给出一个禁图，取像去重不改变禁图包含关系。",
+      "definitions": "取每条边在顶点单射下的无序像，再收集所有边像。",
+      "dependencies": "有限集取像逐条处理边，判定子集只要求保边。",
+      "hypotheses": "单射使两个端点始终不同，要求所有像边属于宿主。",
+      "nonvacuity": "维数足够时补零固定其余坐标就给出保边单射。",
+      "quantifiers": "对禁用立方体的每个顶点映到宿主的所有函数筛选。",
+      "scope_and_credit": "与普通子图饱和的禁图约定一致，没有诱导性限制。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ce07296393e879f582903baaadd149faf865c227022a66a014f9feeea2fd49fb",
+  "repository": "lean4human/L4H-20261217-061647-BB7C-SubcubeSaturationLowerBoundFromWeakSaturation",
+  "reviewer_operation": "site-review-gaAdOFLr4pU5y-vm4VWpwRG1Vty5ab8RVKNJlfApacs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "核对原论文第二页弱饱和定理、普通饱和蕴含弱饱和及第三页开头推论。实数相减保留负右项，量词展开包括所有充分大的维数和每一个普通饱和图。",
+  "source_digest": "0d26cfb0f25cb33835164a8efba6223aeb8fdda88b8eeb5fb146fed9a63bf03b",
+  "target_id": "proposition"
+}
